@@ -25,17 +25,30 @@ use("chrome-burger-db");
 db.orders.aggregate([
   {
     $match: {
-       "staff.first_name": "Jane",
-       "staff.last_name": "Doe"
-},
+      "staff.first_name": "Jane",
+      "staff.last_name": "Doe",
+    },
+  },
+  {
+    $sort: { total_price: -1 },
   },
   {
     $project: {
       _id: 0,
-      "staff.first_name": 0,
-      "staff.last_name": 0,
       order_date: 1,
       total_price: 1,
     },
   },
 ]);
+
+// db.orders.find(
+//     {
+//         "staff.first_name": "Jane",
+//         "staff.last_name": "Doe"
+//     },
+//     {
+//         _id: 0,
+//         order_date: 1,
+//         total_price: 1
+//     }
+// );

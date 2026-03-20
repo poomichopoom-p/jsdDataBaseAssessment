@@ -18,3 +18,5 @@
 --
 -- Your thinking:
 --
+SELECT SUM(total_price) AS total_revenue
+FROM Orders;

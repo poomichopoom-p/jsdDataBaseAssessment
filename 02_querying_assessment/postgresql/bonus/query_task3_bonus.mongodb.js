@@ -19,4 +19,15 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+
+use("chrome-burger-db");
+
+db.orders.aggregate([
+  {
+    $group: {
+      _id: { first_name: "$staff.first_name", last_name: "$staff.last_name" },
+      order_count: { $sum: 1 },
+    },
+  },
+  { $sort: { order_count: -1 } },
+]);

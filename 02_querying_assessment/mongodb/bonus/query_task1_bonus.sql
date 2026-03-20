@@ -18,3 +18,6 @@
 --
 -- Your thinking:
 --
+select name, price
+from MenuItems
+where price < 10;

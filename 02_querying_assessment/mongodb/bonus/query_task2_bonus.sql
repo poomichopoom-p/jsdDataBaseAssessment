@@ -19,3 +19,7 @@
 --
 -- Your thinking:
 --
+SELECT o.order_date, o.total_price
+FROM Orders o
+JOIN Staff s ON o.staff_id = s.staff_id
+WHERE s.first_name = 'Jane' AND s.last_name = 'Doe';

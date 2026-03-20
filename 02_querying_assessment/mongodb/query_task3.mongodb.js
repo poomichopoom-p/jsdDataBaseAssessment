@@ -22,14 +22,20 @@
 use("chrome-burger-db");
 
 db.ingredients.aggregate([
-    { $match: { 
-        stock_level: { $gte: 100 } }
- },
+  {
+    $match: {
+      stock_level: { $gte: 100 },
+    },
+  },
+  {
+    $sort: { stock_level: -1 },
+  },
 
- { $project: {
-    _id: 0,
-    name: 1,
-    stock_level: 1,
- }
-}
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      stock_level: 1,
+    },
+  },
 ]);

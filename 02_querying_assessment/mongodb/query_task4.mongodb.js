@@ -20,13 +20,18 @@
 // Your thinking:
 //they want to know how much total revenue.
 use("chrome-burger-db");
+
 db.orders.aggregate([
-    { $group: {
-        _id: {},
-        total_revenue: { $sum: "$total_price" }
-    }},
-    { $project: {
-        _id: 0,
-        total_revenue: 1
-    }}
+  {
+    $group: {
+      _id: {},
+      total_revenue: { $sum: "$total_price" },
+    },
+  },
+  {
+    $project: {
+      _id: 0,
+      total_revenue: 1,
+    },
+  },
 ]);

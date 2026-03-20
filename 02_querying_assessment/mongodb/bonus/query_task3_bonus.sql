@@ -18,3 +18,6 @@
 --
 -- Your thinking:
 --
+SELECT i.stock_level, i.name
+FROM Ingredients i
+WHERE i.stock_level >= 100;

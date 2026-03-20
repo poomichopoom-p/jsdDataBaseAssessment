@@ -20,3 +20,18 @@
 //
 // Your thinking:
 //
+use("chrome-burger-db");
+
+// db.ingredients.aggregate([
+//     $lookup: {
+//         from: "suppliers",
+//         localField: "supplier_id",
+//         foreignField: "supplier_id",
+//         as: "supplier_info"
+//     },
+//     $unwind :"$supplier_info",
+//     $match : {
+//         "supplier_info.name": "Freshest Farm Produce"
+//     }
+
+// ]);
