@@ -20,4 +20,4 @@
 // so they want to know which menu items are under $10.00, then he can put that menu to the promotion and create a deal.   
 
 use("chrome-burger-db");
-db.menu_items.find({ price: { $lt: 10.00 } });
+db.menu_items.find({ price: { $lt: 10.00 } },{_id:0},{$soft: { price: 1} });
